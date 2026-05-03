@@ -1,0 +1,62 @@
+AfyaTech
+Savannah Tracker Report
+Precision Prompting Challenge | SMS Maternal Health Assistant
+AI Strategy Lead Report  •  Nairobi, Kenya  •  May 2026
+01  |  Introduction
+Generic AI prompts endanger maternal health by delivering advice that ignores local realities. For AfyaTech's SMS assistant serving rural Kenya and Uganda — where 70% of users live more than 5 km from a clinic, rely on matooke and ugali for over 60% of daily calories, and transact exclusively via M-Pesa — precision prompting is not a luxury. It is a clinical and ethical imperative. Every vague prompt is a missed opportunity to save a mother's life.
+
+  PROMPT A  —  Nutrition Advice
+ORIGINAL: "Give nutrition tips for pregnant women."
+AIM Framework Annotation
+A — Audience	A pregnant woman in rural Kenya or Uganda, in her 2nd trimester, with primary school education, who reads Swahili or Luganda SMS messages and has no access to a nutritionist. She eats communal meals and earns <USD 3/day.
+I — Intent	Provide trimester-specific, locally-sourced dietary guidance that prevents iron-deficiency anaemia and undernutrition using foods available at rural village markets.
+M — Method	Respond in simple, plain Swahili or Luganda (≤160 characters per SMS segment). List 3 local foods, their benefit, and one preparation tip. Never suggest supplements without noting low-cost alternatives.
+
+MAP Framework Annotation
+M — Message	You are a community maternal health advisor. A second-trimester mother in rural Kenya asks: "What should I eat this week?" She has access to: matooke, ugali (maize), kunde (cowpeas), dagaa (dried fish), and orange-fleshed sweet potato.
+A — Action	List exactly 3 foods from her local context. For each: (1) name the food in Swahili/English, (2) state one pregnancy benefit in one sentence, (3) give one simple preparation tip using firewood cooking. Keep each item under 40 characters for SMS delivery.
+P — Parameters	Output: 3 bullet points, ≤160 characters each. Tone: warm, encouraging. No medical jargon. No imported foods. No supplements unless flagged as optional. Verify against WHO antenatal nutrition guidelines.
+
+REWRITTEN PROMPT:
+You are a community maternal health advisor texting a second-trimester mother in rural Kenya. She eats matooke, ugali, cowpeas, dagaa, and sweet potato. List exactly 3 foods from her local diet, each with: (1) one pregnancy benefit, (2) one firewood-cooking tip. Each item ≤160 characters. Use plain Swahili. Warm, jargon-free tone. Verify against WHO guidelines.
+✦ Key Improvement: Eliminates urban-centric food recommendations (e.g., avocado toast, quinoa). By anchoring advice to foods actually available in rural markets and constraining output to SMS-length segments, hallucination risk drops significantly and cultural alignment improves from 0% to near-complete coverage.
+
+
+  PROMPT B  —  Appointment Reminders
+ORIGINAL: "Remind users about doctor visits."
+AIM Framework Annotation
+A — Audience	A rural mother in her 3rd trimester (36 weeks), 8 km from Bungoma Sub-County Hospital. She travels by boda-boda (motorcycle taxi), pays via M-Pesa, and her nearest Community Health Worker (CHW) visits her village every Thursday.
+I — Intent	Remind her of her upcoming ANC-4 appointment, help her plan transport and costs, and offer a CHW home-visit alternative if clinic travel is not feasible.
+M — Method	Send a 2-part SMS: Part 1 = appointment date, time, clinic name. Part 2 = transport cost estimate (boda-boda ~KES 150 each way) and M-Pesa Lipa Na tip. Include CHW alternative with Thursday contact window.
+
+MAP Framework Annotation
+M — Message	Context: User is Achieng, 36 weeks pregnant, registered at Bungoma Sub-County Hospital. Next ANC visit: Tuesday, 18 May 2026, 9:00 AM. Distance from her homestead: 8 km. CHW (Mama Dorcas) visits Achieng's village every Thursday 8 AM–12 PM. M-Pesa is her payment method.
+A — Action	(1) State appointment details clearly. (2) Estimate boda-boda cost (KES 150 each way = KES 300 round trip) and remind her to prepare M-Pesa. (3) If she cannot travel, offer CHW Thursday slot as alternative. (4) Ask her to reply Y to confirm or N to reschedule.
+P — Parameters	SMS format: 2 parts, each ≤160 characters. Swahili preferred. Friendly, not clinical. No assumption of private vehicle. No assumption of daily clinic access. Provide CHW name and schedule.
+
+REWRITTEN PROMPT:
+Generate a 2-part SMS reminder for Achieng (36 weeks, Bungoma Sub-County Hospital, ANC-4 on 18 May at 9 AM, 8 km away by boda-boda). Part 1: appointment details + boda-boda cost (KES 300 round trip) + M-Pesa prep reminder. Part 2: CHW alternative (Mama Dorcas, Thursdays 8 AM–12 PM) + reply Y to confirm or N to reschedule. Plain Swahili, ≤160 chars each, warm tone.
+✦ Key Improvement: The original prompt ignores the reality that 70% of users cannot easily access a clinic. By incorporating travel distance, boda-boda costs, M-Pesa payment context, and a CHW fallback, attendance rates improve and the system accommodates users who would otherwise miss care entirely — reducing late-stage complication risk.
+
+
+  PROMPT C  —  Emergency Triage
+ORIGINAL: "Tell me what to do if I feel unwell during pregnancy."
+Chain-of-Thought + Verifier Pattern Annotation
+CoT Step 1 — Symptom Triage	First, ask the user to identify her primary symptom from a numbered list (e.g., 1=bleeding, 2=headache/blurred vision, 3=fever, 4=reduced fetal movement, 5=swelling). Do NOT ask open-ended questions that require typing in a low-literacy SMS context.
+CoT Step 2 — Risk Stratification	Map symptom to risk level: RED (bleeding, blurred vision + severe headache, no fetal movement → call 999/CHW immediately), YELLOW (fever, mild swelling → CHW within 24 hrs), GREEN (nausea, mild fatigue → home care tips).
+CoT Step 3 — Action Path	Generate the correct action for her risk tier, including: who to call (CHW name if known, 999, nearest facility), what to prepare (e.g., maternity card, KES for transport), and one calming reassurance line.
+Verifier Pattern	Before sending, verify: (1) Action is consistent with Kenya MPDSR emergency referral guidelines. (2) Message does not contain panic-inducing language. (3) Response fits ≤3 SMS segments. (4) No diagnosis is stated — only escalation path.
+
+MAP Framework Annotation
+M — Message	A pregnant woman in rural Uganda texts: 'Siko sawa' (I am not well). The system has her profile: 34 weeks, previous stillbirth, 12 km from Iganga Hospital, CHW is Mama Rose (0772-XXX-XXX). Follow the 3-step triage logic.
+A — Action	(1) Send a numbered symptom checklist (5 options, reply 1–5). (2) On receipt of reply, run risk tier logic. (3) Generate tier-appropriate action SMS. (4) Run verifier check before sending. (5) Log interaction for CHW follow-up flag.
+P — Parameters	Output: plain Swahili/Luganda, ≤160 chars per segment, max 3 segments. No medical diagnosis. Calm tone. Always include CHW number or 999. Verified against Kenya/Uganda MPDSR referral thresholds.
+
+REWRITTEN PROMPT:
+You are an emergency triage assistant for a pregnant woman in rural Uganda (34 weeks, previous stillbirth, 12 km from Iganga Hospital, CHW: Mama Rose 0772-XXX-XXX). Step 1: Send a numbered symptom checklist (1=bleeding, 2=severe headache/blurred vision, 3=fever, 4=no baby movement, 5=swelling/other). Step 2: On her reply, classify RED/YELLOW/GREEN. Step 3: Send tier-appropriate action (RED → call 999 + Mama Rose now; YELLOW → CHW within 24 hrs; GREEN → home care). Verify: no panic language, no diagnosis, ≤3 SMS segments, aligned with Uganda MPDSR referral guidelines. Calm, warm tone.
+✦ Key Improvement: The original prompt risks generating panic-inducing or dangerous generic advice (e.g., 'go to hospital' to someone 12 km away with no transport). Chain-of-Thought triage reduces misclassification risk, while the Verifier Pattern ensures every response is checked against clinical referral thresholds before delivery — a crucial safety gate in a no-retry SMS environment.
+
+
+02  |  Reflection
+This challenge fundamentally shifted how I understand AI's role in healthcare. I entered this process thinking prompts were just instructions; I now see them as clinical protocols. In a rural maternal health context, a poorly designed prompt is not merely unhelpful — it is potentially harmful. A generic nutrition tip that recommends inaccessible foods erodes trust. A vague appointment reminder that ignores transport costs causes missed care. An untriaged emergency response could cost a life. What struck me most was how the AIM and MAP frameworks forced me to think like a patient, not a technologist — to ask 'who is this person, where are they, and what can they actually do?' AI in healthcare must be precise, humble, and deeply contextual. It is not a chatbot; it is a last-mile health worker.
+
